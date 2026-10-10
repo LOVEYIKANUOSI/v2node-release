@@ -1,0 +1,11 @@
+[Unit]
+Description=netguard periodic connectivity check
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=1min
+AccuracySec=1s
+Unit=netguard.service
+
+[Install]
+WantedBy=timers.target

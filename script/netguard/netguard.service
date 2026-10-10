@@ -1,0 +1,13 @@
+[Unit]
+Description=netguard - power off this instance when network connectivity is lost
+Documentation=file:/usr/local/sbin/netguard.sh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/netguard.sh run
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+TimeoutStartSec=150
