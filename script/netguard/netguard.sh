@@ -40,7 +40,7 @@ CONF="${NETGUARD_CONF:-/etc/default/netguard}"
 : "${VERBOSE:=no}"
 
 # ---- 判据 A：出站连通性 ---------------------------------------------------
-: "${FAIL_THRESHOLD:=5}"            # 连续失败多少次触发（约等于分钟数）
+: "${FAIL_THRESHOLD:=60}"            # 连续失败多少次触发（约等于分钟数，60 = 1 小时）
 : "${HTTP_TIMEOUT:=4}"
 : "${ICMP_TIMEOUT:=2}"
 : "${TCP_TIMEOUT:=2}"
@@ -54,7 +54,7 @@ CONF="${NETGUARD_CONF:-/etc/default/netguard}"
 # 只要外部还能连进来跑业务，入站字节就会持续增长；一旦入站被封锁或
 # 业务彻底无人可连，入站速率会塌到接近 0（只剩 DNS/DHCP 的零星噪声）。
 : "${BIZ_WATCH:=yes}"               # no = 关闭这条判据
-: "${BIZ_FAIL_THRESHOLD:=15}"       # 连续多少次（约等于分钟）无入站业务流量就动作
+: "${BIZ_FAIL_THRESHOLD:=60}"       # 连续多少次（约等于分钟）无入站业务流量就动作，60 = 1 小时
 : "${BIZ_RX_MIN_BYTES_PER_MIN:=1048576}"   # 入站速率低于 1 MiB/分钟 视为「没有业务」
 : "${BIZ_MIN_INTERVAL:=20}"         # 两次采样间隔小于该秒数时不判定
 : "${IFACE:=auto}"                  # auto = 取默认路由的网卡

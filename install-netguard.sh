@@ -12,8 +12,8 @@
 #                            外面一个客户都连不进来（入站字节速率塌到接近 0）
 #
 # 常用参数：
-#   --outbound-threshold N     判据A：连续多少次出站全失败触发（默认 15）
-#   --inbound-threshold N      判据B：连续多少次无入站业务流量触发（默认 15）
+#   --outbound-threshold N     判据A：连续多少次出站全失败触发（默认 60）
+#   --inbound-threshold N      判据B：连续多少次无入站业务流量触发（默认 60）
 #   --rx-min-bytes-per-min N   判据B 阈值，字节/分钟（默认 1048576 = 1 MiB/分钟）
 #   --action MODE              触发动作：poweroff | stop-service | none（默认 poweroff）
 #   --stop-service NAME        --action stop-service 时停哪个服务（默认 v2node）
@@ -58,8 +58,8 @@ netguard 一键安装 / 升级 / 卸载
   ./install-netguard.sh [选项]
 
 选项：
-  --outbound-threshold N     判据A：连续多少次出站全失败触发（默认 15）
-  --inbound-threshold N      判据B：连续多少次无入站业务流量触发（默认 15）
+  --outbound-threshold N     判据A：连续多少次出站全失败触发（默认 60）
+  --inbound-threshold N      判据B：连续多少次无入站业务流量触发（默认 60）
   --rx-min-bytes-per-min N   判据B 阈值，字节/分钟（默认 1048576 = 1 MiB/分钟）
   --action MODE              触发动作：poweroff | stop-service | none（默认 poweroff）
   --stop-service NAME        --action stop-service 时停哪个服务（默认 v2node）
@@ -71,7 +71,7 @@ netguard 一键安装 / 升级 / 卸载
   -h, --help                 显示本帮助
 
 例：
-  # 默认安装：两条判据各 15 分钟，触发即关机，并删除 /etc/v2node
+  # 默认安装：两条判据各 60 分钟，触发即关机，并删除 /etc/v2node
   bash <(curl -Ls .../install-netguard.sh)
 
   # 只看不管：先演习，确认日志正常再关掉 dry-run
