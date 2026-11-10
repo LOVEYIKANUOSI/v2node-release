@@ -581,6 +581,11 @@ PYEOF
 }
 
 parse_args "$@"
+
+# S-02：支持从环境变量传入 api-key（安装器由面板下发时使用），避免密钥出现在命令行参数中
+if [[ -z "$API_KEY_ARG" && -n "${V2NODE_API_KEY:-}" ]]; then
+    API_KEY_ARG="$V2NODE_API_KEY"
+fi
 echo -e "${green}开始安装${plain}"
 install_base
 install_v2node "$VERSION_ARG"
