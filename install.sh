@@ -370,6 +370,8 @@ install_v2node() {
         unzip v2node-linux.zip
         rm v2node-linux.zip -f
         chmod +x v2node 2>/dev/null || true
+        # mieru 服务端子进程（v2board fork；旧包不带则跳过）
+        [[ -f mita ]] && chmod +x mita
         mkdir /etc/v2node/ -p
         # geo 数据文件可选（singbox 包不携带）
         [[ -f geoip.dat ]] && cp geoip.dat /etc/v2node/
